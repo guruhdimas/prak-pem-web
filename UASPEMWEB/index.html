@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ASTERA PRO | Financial Intelligence Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+
+<div class="logo">
+
+<span>✦</span> ASTERA
+
+</div>
+
+
+<p class="subtitle">
+Financial Intelligence
+</p>
+
+
+
+<nav>
+
+
+<a href="#dashboard-section" class="active menu-link">
+▣ Dashboard
+</a>
+
+
+<a href="#transaction-section" class="menu-link">
+◎ Transactions
+</a>
+
+
+<a href="#analytics-section" class="menu-link">
+◉ Analytics
+</a>
+
+
+<a href="#settings-section" class="menu-link">
+⚙ Settings
+</a>
+
+
+</nav>
+
+
+</aside>
+
+
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+<main class="content">
+
+
+
+<header class="topbar">
+
+
+<div>
+
+<h1>
+Good Evening 👋
+</h1>
+
+
+<p>
+Navigate your financial universe
+</p>
+
+
+</div>
+
+
+<button class="profile">
+User
+</button>
+
+
+</header>
+
+
+
+
+
+
+
+<!-- DASHBOARD -->
+
+
+<section class="balance-card" id="dashboard-section">
+
+
+<div>
+
+
+<p>
+Total Balance
+</p>
+
+
+<h2 id="balance">
+Rp0
+</h2>
+
+
+<span>
+↑ Financial Growth
+</span>
+
+
+</div>
+
+
+
+<div class="orbit">
+
+✦
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="stats">
+
+
+<div class="stat income">
+
+
+<h4>
+Income
+</h4>
+
+
+<h2 id="income">
+Rp0
+</h2>
+
+
+<p>
+This Month
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="stat expense">
+
+
+<h4>
+Expense
+</h4>
+
+
+<h2 id="expense">
+Rp0
+</h2>
+
+
+<p>
+This Month
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="stat saving">
+
+
+<h4>
+Saving Rate
+</h4>
+
+
+<h2 id="saving">
+0%
+</h2>
+
+
+<p>
+Healthy
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ANALYTICS -->
+
+
+<section class="panel" id="analytics-section">
+
+
+<h2>
+Financial Analytics
+</h2>
+
+
+<canvas id="financeChart"></canvas>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CREATE TRANSACTION -->
+
+
+<section class="panel">
+
+
+<h2>
+Create Transaction
+</h2>
+
+
+
+<div class="form-grid">
+
+
+
+<input 
+id="name"
+type="text"
+placeholder="Transaction name">
+
+
+
+
+
+<select id="type">
+
+
+<option value="income">
+Income
+</option>
+
+
+<option value="expense">
+Expense
+</option>
+
+
+</select>
+
+
+
+
+
+
+<input 
+id="amount"
+type="number"
+placeholder="Amount">
+
+
+
+
+
+<select id="category">
+
+
+<option>
+Food
+</option>
+
+
+<option>
+Transport
+</option>
+
+
+<option>
+Shopping
+</option>
+
+
+<option>
+Salary
+</option>
+
+
+<option>
+Other
+</option>
+
+
+</select>
+
+
+
+
+
+
+<input 
+id="date"
+type="date">
+
+
+
+</div>
+
+
+
+
+
+<textarea 
+id="note"
+placeholder="Transaction note"></textarea>
+
+
+
+
+<button onclick="addTransaction()">
+
++ Add Transaction
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- SEARCH TOOL -->
+
+
+<section class="panel tools">
+
+
+<input 
+id="search"
+placeholder="Search transaction..."
+onkeyup="render()">
+
+
+
+
+
+<select id="filter" onchange="render()">
+
+
+
+<option value="all">
+All
+</option>
+
+
+<option value="income">
+Income
+</option>
+
+
+<option value="expense">
+Expense
+</option>
+
+
+
+</select>
+
+
+
+
+
+<button onclick="exportCSV()">
+
+Export CSV
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- TRANSACTION LIST -->
+
+
+<section class="panel" id="transaction-section">
+
+
+<h2>
+Recent Transactions
+</h2>
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+Name
+</th>
+
+
+<th>
+Type
+</th>
+
+
+<th>
+Amount
+</th>
+
+
+<th>
+Category
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Action
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="list">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- SETTINGS -->
+
+
+<section class="panel settings" id="settings-section">
+
+
+<h2>
+⚙ Settings
+</h2>
+
+
+<p>
+ASTERA Configuration
+</p>
+
+
+
+<button onclick="clearAllData()">
+
+Reset All Financial Data
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
